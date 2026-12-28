@@ -14,6 +14,7 @@ cards:
   - { name: base_servo, type: actuator }
   - { name: arm_gesture, type: actuator }
   - { name: camera, type: sensor }
+  - { name: vision_capture, type: actuator }
   - { name: camera_left, type: sensor }
   - { name: camera_right, type: sensor }
   - { name: joints, type: sensor }

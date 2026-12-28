@@ -999,8 +999,13 @@ def build_plugins(config: dict, namespace: str, ros2):
         cards.append(BaseServoPlugin(plugins.get('base_servo',{}),plugins.get('base_drive',{}),namespace,ros2,worker,gate))
     if enabled('arm_gesture'):
         cards.append(FactoryMotionPlugin(plugins.get('arm_gesture', {}), worker, gate))
-    if enabled('camera'):
-        cards.append(CameraCard(plugins.get('camera', {}), namespace, worker, ros2))
+    if enabled('camera') or enabled('vision_capture'):
+        camera = CameraCard(plugins.get('camera', {}), namespace, worker, ros2)
+        if enabled('camera'):
+            cards.append(camera)
+        if enabled('vision_capture'):
+            from vision_capture import VisionCapture
+            cards.append(VisionCapture(camera.shared))
     for side in ('left','right'):
         if enabled('camera_'+side):
             cards.append(StereoCameraCard(plugins.get('camera_'+side,{}),namespace,worker,ros2,side))
